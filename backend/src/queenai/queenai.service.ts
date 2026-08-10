@@ -109,134 +109,138 @@ export class QueenaiService {
   getFunctionTools() {
     return [
       {
-        name: 'create_tasks',
-        description: 'Create one or multiple tasks for a project. Use this when the user wants to create tasks, break down a module into tasks, or add work items.',
-        parameters: {
-          type: 'object',
-          properties: {
-            tasks: {
-              type: 'array',
-              items: {
-                type: 'object',
-                properties: {
-                  title: {
-                    type: 'string',
-                    description: 'The task title',
-                  },
-                  description: {
-                    type: 'string',
-                    description: 'Detailed description of the task',
-                  },
-                  priority: {
-                    type: 'string',
-                    enum: ['low', 'medium', 'high', 'urgent'],
-                    description: 'Task priority level',
-                  },
-                  assignedTo: {
-                    type: 'string',
-                    description: 'Username or handle of the user to assign (e.g., @dan, @sofia)',
-                  },
-                  sprintId: {
-                    type: 'string',
-                    description: 'ID of the sprint to assign the task to',
-                  },
-                  deliverableId: {
-                    type: 'string',
-                    description: 'ID of the deliverable to link the task to',
-                  },
-                  parentId: {
-                    type: 'string',
-                    description: 'ID of the parent task for subtasks',
-                  },
-                  subtasks: {
-                    type: 'array',
-                    items: {
-                      type: 'object',
-                      properties: {
-                        title: { type: 'string', description: 'The subtask title' },
-                        description: { type: 'string', description: 'Detailed description of the subtask' },
-                        priority: { type: 'string', enum: ['low', 'medium', 'high', 'urgent'], description: 'Subtask priority level' },
-                        assignedTo: { type: 'string', description: 'Username or handle of the user to assign' },
-                        deliverableId: { type: 'string', description: 'ID of the deliverable to link the subtask to' },
+        functionDeclarations: [
+          {
+            name: 'create_tasks',
+            description: 'Create one or multiple tasks for a project. Use this when the user wants to create tasks, break down a module into tasks, or add work items.',
+            parameters: {
+              type: 'object',
+              properties: {
+                tasks: {
+                  type: 'array',
+                  items: {
+                    type: 'object',
+                    properties: {
+                      title: {
+                        type: 'string',
+                        description: 'The task title',
                       },
-                      required: ['title'],
+                      description: {
+                        type: 'string',
+                        description: 'Detailed description of the task',
+                      },
+                      priority: {
+                        type: 'string',
+                        enum: ['low', 'medium', 'high', 'urgent'],
+                        description: 'Task priority level',
+                      },
+                      assignedTo: {
+                        type: 'string',
+                        description: 'Username or handle of the user to assign (e.g., @dan, @sofia)',
+                      },
+                      sprintId: {
+                        type: 'string',
+                        description: 'ID of the sprint to assign the task to',
+                      },
+                      deliverableId: {
+                        type: 'string',
+                        description: 'ID of the deliverable to link the task to',
+                      },
+                      parentId: {
+                        type: 'string',
+                        description: 'ID of the parent task for subtasks',
+                      },
+                      subtasks: {
+                        type: 'array',
+                        items: {
+                          type: 'object',
+                          properties: {
+                            title: { type: 'string', description: 'The subtask title' },
+                            description: { type: 'string', description: 'Detailed description of the subtask' },
+                            priority: { type: 'string', enum: ['low', 'medium', 'high', 'urgent'], description: 'Subtask priority level' },
+                            assignedTo: { type: 'string', description: 'Username or handle of the user to assign' },
+                            deliverableId: { type: 'string', description: 'ID of the deliverable to link the subtask to' },
+                          },
+                          required: ['title'],
+                        },
+                        description: 'Optional subtasks to create under this task',
+                      },
                     },
-                    description: 'Optional subtasks to create under this task',
+                    required: ['title'],
                   },
                 },
-                required: ['title'],
+              },
+              required: ['tasks'],
+            },
+          },
+          {
+            name: 'edit_task',
+            description: 'Edit an existing task. Use this when the user wants to update task properties like title, description, priority, assignee, or status.',
+            parameters: {
+              type: 'object',
+              properties: {
+                taskId: {
+                  type: 'string',
+                  description: 'The ID of the task to edit',
+                },
+                title: {
+                  type: 'string',
+                  description: 'New task title',
+                },
+                description: {
+                  type: 'string',
+                  description: 'New task description',
+                },
+                priority: {
+                  type: 'string',
+                  enum: ['low', 'medium', 'high', 'urgent'],
+                  description: 'New priority level',
+                },
+                assignedTo: {
+                  type: 'string',
+                  description: 'New assignee username or handle',
+                },
+                status: {
+                  type: 'string',
+                  enum: ['new', 'active', 'staging', 'deployed'],
+                  description: 'New task status/column',
+                },
+              },
+              required: ['taskId'],
+            },
+          },
+          {
+            name: 'delete_task',
+            description: 'Delete an existing task. Use this when the user explicitly wants to remove a task.',
+            parameters: {
+              type: 'object',
+              properties: {
+                taskId: {
+                  type: 'string',
+                  description: 'The ID of the task to delete',
+                },
+              },
+              required: ['taskId'],
+            },
+          },
+          {
+            name: 'get_task_details',
+            description: 'Look up task details by ID or search by keyword. Use this to find tasks before editing them or to provide information to the user.',
+            parameters: {
+              type: 'object',
+              properties: {
+                taskId: {
+                  type: 'string',
+                  description: 'The ID of the task to look up',
+                },
+                searchKeyword: {
+                  type: 'string',
+                  description: 'Search keyword to find tasks by title or description',
+                },
               },
             },
           },
-          required: ['tasks'],
-        },
-      },
-      {
-        name: 'edit_task',
-        description: 'Edit an existing task. Use this when the user wants to update task properties like title, description, priority, assignee, or status.',
-        parameters: {
-          type: 'object',
-          properties: {
-            taskId: {
-              type: 'string',
-              description: 'The ID of the task to edit',
-            },
-            title: {
-              type: 'string',
-              description: 'New task title',
-            },
-            description: {
-              type: 'string',
-              description: 'New task description',
-            },
-            priority: {
-              type: 'string',
-              enum: ['low', 'medium', 'high', 'urgent'],
-              description: 'New priority level',
-            },
-            assignedTo: {
-              type: 'string',
-              description: 'New assignee username or handle',
-            },
-            status: {
-              type: 'string',
-              enum: ['new', 'active', 'staging', 'deployed'],
-              description: 'New task status/column',
-            },
-          },
-          required: ['taskId'],
-        },
-      },
-      {
-        name: 'delete_task',
-        description: 'Delete an existing task. Use this when the user explicitly wants to remove a task.',
-        parameters: {
-          type: 'object',
-          properties: {
-            taskId: {
-              type: 'string',
-              description: 'The ID of the task to delete',
-            },
-          },
-          required: ['taskId'],
-        },
-      },
-      {
-        name: 'get_task_details',
-        description: 'Look up task details by ID or search by keyword. Use this to find tasks before editing them or to provide information to the user.',
-        parameters: {
-          type: 'object',
-          properties: {
-            taskId: {
-              type: 'string',
-              description: 'The ID of the task to look up',
-            },
-            searchKeyword: {
-              type: 'string',
-              description: 'Search keyword to find tasks by title or description',
-            },
-          },
-        },
+        ],
       },
     ];
   }
