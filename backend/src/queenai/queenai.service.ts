@@ -447,11 +447,8 @@ export class QueenaiService {
         });
 
         const followupRequest = {
+          systemInstruction: systemContext,
           contents: [
-            {
-              role: 'system',
-              parts: [{ text: systemContext }],
-            },
             {
               role: 'user',
               parts: [{ text: `${contextPrompt}\n\n${userPrompt}` }],
