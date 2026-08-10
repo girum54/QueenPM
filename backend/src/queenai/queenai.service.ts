@@ -446,21 +446,19 @@ export class QueenaiService {
           success: (toolResult as any)?.success ?? true,
         });
 
+        // The API rejects a 'function' role; embed the tool result as user text instead.
         const followupRequest = {
           systemInstruction: systemContext,
           contents: [
             {
               role: 'user',
-              parts: [{ text: `${contextPrompt}\n\n${userPrompt}` }],
-            },
-            {
-              role: 'function',
               parts: [
                 {
-                  functionResponse: {
-                    name: functionCall.name,
-                    response: toolResult,
-                  },
+                  text: `${contextPrompt}\n\n${userPrompt}\n\nTool ${functionCall.name} returned:\n${JSON.stringify(
+                    toolResult,
+                    null,
+                    2,
+                  )}`,
                 },
               ],
             },
