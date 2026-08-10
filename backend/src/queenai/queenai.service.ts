@@ -394,11 +394,8 @@ export class QueenaiService {
     const userPrompt = `User message: ${message}`;
 
     const request = {
+      systemInstruction: systemContext,
       contents: [
-        {
-          role: 'system',
-          parts: [{ text: systemContext }],
-        },
         {
           role: 'user',
           parts: [{ text: `${contextPrompt}\n\n${userPrompt}` }],
