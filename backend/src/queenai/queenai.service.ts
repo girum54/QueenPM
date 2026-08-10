@@ -252,12 +252,25 @@ export class QueenaiService {
       case 'edit_task':
         return await this.handleEditTask(args.taskId, args, context, actingUserId);
       case 'delete_task':
-        return await this.handleDeleteTask(args.taskId, actingUserId);
+        return await this.handleDeleteTask(args.taskId, actingUserId, context);
       case 'get_task_details':
         return await this.handleGetTaskDetails(args.taskId, args.searchKeyword, context);
       default:
         throw new Error(`Unknown tool: ${toolName}`);
     }
+  }
+
+  private resolveTaskId(taskId: string, context?: TaskContext) {
+    if (!taskId) return taskId;
+    const normalizedId = taskId.trim().replace(/^#/, '');
+    if (normalizedId.length === 36) return normalizedId;
+
+    const candidate = context?.currentTasks?.find((task) =>
+      task.id === normalizedId ||
+      task.id.endsWith(normalizedId),
+    );
+
+    return candidate ? candidate.id : normalizedId;
   }
 
   private async createTaskAndSubtasks(taskData: any, context: TaskContext, actingUserId: string, originChannelId?: string, parentId?: string) {
@@ -346,17 +359,19 @@ export class QueenaiService {
     };
   }
 
-  private async handleDeleteTask(taskId: string, actingUserId: string) {
-    await this.tasksService.remove(taskId);
+  private async handleDeleteTask(taskId: string, actingUserId: string, context?: TaskContext) {
+    const resolvedTaskId = this.resolveTaskId(taskId, context);
+    await this.tasksService.remove(resolvedTaskId);
     return {
       success: true,
-      message: `Deleted task #${taskId.slice(-6)}`,
+      message: `Deleted task #${resolvedTaskId.slice(-6)}`,
     };
   }
 
   private async handleGetTaskDetails(taskId?: string, searchKeyword?: string, context?: TaskContext) {
     if (taskId) {
-      const task = await this.tasksService.findOne(taskId);
+      const resolvedTaskId = this.resolveTaskId(taskId, context);
+      const task = await this.tasksService.findOne(resolvedTaskId);
       return { task };
     }
 
