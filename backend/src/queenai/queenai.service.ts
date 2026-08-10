@@ -99,6 +99,13 @@ export class QueenaiService {
     return `=== PROJECT CONTEXT ===\n${projectContext}\n\n=== CAPABILITIES ===\n${capabilities}`;
   }
 
+  private sanitizeAiText(text: string): string {
+    if (!text) return text;
+    let sanitized = text.replace(/\*\*/g, '');
+    sanitized = sanitized.replace(/__/g, '');
+    return sanitized;
+  }
+
   getFunctionTools() {
     return [
       {
@@ -453,7 +460,7 @@ export class QueenaiService {
         };
 
         const followupResult = await this.model.generateContent(followupRequest);
-        const finalText = followupResult.response.text();
+        const finalText = this.sanitizeAiText(followupResult.response.text());
         console.log(`[${timestamp}] [Queen AI] Finalized tool response length:`, finalText.length);
         return {
           type: 'text',
@@ -461,7 +468,7 @@ export class QueenaiService {
         };
       }
 
-      const text = result.response.text();
+      const text = this.sanitizeAiText(result.response.text());
       console.log(`[${timestamp}] [Queen AI] Gemini response received, length:`, text.length);
       return {
         type: 'text',
