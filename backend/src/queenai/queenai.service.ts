@@ -1,5 +1,5 @@
 import { Injectable, Inject } from '@nestjs/common';
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenerativeAI, FunctionCallingMode } from '@google/generative-ai';
 import { ConfigService } from '@nestjs/config';
 import { TasksService } from '../tasks/tasks.service';
 import { SprintsService } from '../sprints/sprints.service';
@@ -16,6 +16,7 @@ import * as path from 'path';
 type Db = NodePgDatabase<typeof schema>;
 
 interface TaskContext {
+  projectId?: string;
   activeSprint?: any;
   activeDeliverables?: any[];
   teamUsers?: any[];
@@ -68,6 +69,7 @@ export class QueenaiService {
     const currentTasks = await this.tasksService.findAll(channel.projectId);
 
     return {
+      projectId: channel.projectId,
       activeSprint,
       activeDeliverables,
       teamUsers,
@@ -134,6 +136,25 @@ export class QueenaiService {
                   deliverableId: {
                     type: 'string',
                     description: 'ID of the deliverable to link the task to',
+                  },
+                  parentId: {
+                    type: 'string',
+                    description: 'ID of the parent task for subtasks',
+                  },
+                  subtasks: {
+                    type: 'array',
+                    items: {
+                      type: 'object',
+                      properties: {
+                        title: { type: 'string', description: 'The subtask title' },
+                        description: { type: 'string', description: 'Detailed description of the subtask' },
+                        priority: { type: 'string', enum: ['low', 'medium', 'high', 'urgent'], description: 'Subtask priority level' },
+                        assignedTo: { type: 'string', description: 'Username or handle of the user to assign' },
+                        deliverableId: { type: 'string', description: 'ID of the deliverable to link the subtask to' },
+                      },
+                      required: ['title'],
+                    },
+                    description: 'Optional subtasks to create under this task',
                   },
                 },
                 required: ['title'],
@@ -213,10 +234,10 @@ export class QueenaiService {
     ];
   }
 
-  async executeToolCall(toolName: string, args: any, context: TaskContext, actingUserId: string) {
+  async executeToolCall(toolName: string, args: any, context: TaskContext, actingUserId: string, originChannelId?: string) {
     switch (toolName) {
       case 'create_tasks':
-        return await this.handleCreateTasks(args.tasks, context, actingUserId);
+        return await this.handleCreateTasks(args.tasks, context, actingUserId, originChannelId);
       case 'edit_task':
         return await this.handleEditTask(args.taskId, args, context, actingUserId);
       case 'delete_task':
@@ -228,35 +249,57 @@ export class QueenaiService {
     }
   }
 
-  private async handleCreateTasks(tasks: any[], context: TaskContext, actingUserId: string) {
+  private async createTaskAndSubtasks(taskData: any, context: TaskContext, actingUserId: string, originChannelId?: string, parentId?: string) {
+    let assigneeId = null;
+    if (taskData.assignedTo) {
+      const handle = taskData.assignedTo.replace('@', '');
+      const user = context.teamUsers?.find((u) => u.handle === handle);
+      if (user) assigneeId = user.id;
+    }
+
+    const createDto = {
+      title: taskData.title,
+      description: taskData.description,
+      priority: taskData.priority || 'medium',
+      assigneeId,
+      projectId: context.projectId ?? context.activeSprint?.projectId,
+      sprintId: taskData.sprintId || context.activeSprint?.id,
+      deliverableId: taskData.deliverableId,
+      parentId: parentId ?? taskData.parentId,
+      createdBy: 'ai' as const,
+      column: 'new' as const,
+      originChannelId,
+    };
+
+    const task = await this.tasksService.create(createDto, actingUserId);
+    const createdTasks = [task];
+
+    if (Array.isArray(taskData.subtasks)) {
+      for (const subtaskData of taskData.subtasks) {
+        const childTasks = await this.createTaskAndSubtasks(
+          {
+            ...subtaskData,
+            sprintId: subtaskData.sprintId || task.sprintId,
+            deliverableId: subtaskData.deliverableId || task.deliverableId,
+          },
+          context,
+          actingUserId,
+          originChannelId,
+          task.id,
+        );
+        createdTasks.push(...childTasks);
+      }
+    }
+
+    return createdTasks;
+  }
+
+  private async handleCreateTasks(tasks: any[], context: TaskContext, actingUserId: string, originChannelId?: string) {
     const createdTasks = [];
-    const channel = await this.db.query.channels.findFirst({
-      where: eq(schema.channels.projectId, context.activeSprint?.projectId || ''),
-    });
 
     for (const taskData of tasks) {
-      // Map username to userId
-      let assigneeId = null;
-      if (taskData.assignedTo) {
-        const handle = taskData.assignedTo.replace('@', '');
-        const user = context.teamUsers?.find((u) => u.handle === handle);
-        if (user) assigneeId = user.id;
-      }
-
-      const createDto = {
-        title: taskData.title,
-        description: taskData.description,
-        priority: taskData.priority || 'medium',
-        assigneeId,
-        projectId: context.activeSprint?.projectId,
-        sprintId: taskData.sprintId || context.activeSprint?.id,
-        deliverableId: taskData.deliverableId,
-        createdBy: 'ai' as const,
-        column: 'new' as const,
-      };
-
-      const task = await this.tasksService.create(createDto, actingUserId);
-      createdTasks.push(task);
+      const childTasks = await this.createTaskAndSubtasks(taskData, context, actingUserId, originChannelId);
+      createdTasks.push(...childTasks);
     }
 
     return {
@@ -317,7 +360,7 @@ export class QueenaiService {
     return { tasks: context?.currentTasks || [] };
   }
 
-  async processMessage(message: string, context: TaskContext, actingUserId: string) {
+  async processMessage(message: string, context: TaskContext, actingUserId: string, originChannelId?: string) {
     const timestamp = new Date().toISOString();
     console.log(`[${timestamp}] [Queen AI] Processing message:`, message.substring(0, 50) + '...');
     console.log(`[${timestamp}] [Queen AI] Context:`, {
@@ -335,16 +378,88 @@ export class QueenaiService {
       };
     }
 
-    // Build context prompt
     const systemContext = this.getSystemContext();
     const contextPrompt = this.buildContextPrompt(context);
+    const userPrompt = `User message: ${message}`;
 
-    const fullPrompt = `${systemContext}\n\n${contextPrompt}\n\nUser message: ${message}`;
+    const request = {
+      contents: [
+        {
+          role: 'system',
+          parts: [{ text: systemContext }],
+        },
+        {
+          role: 'user',
+          parts: [{ text: `${contextPrompt}\n\n${userPrompt}` }],
+        },
+      ],
+      tools: this.getFunctionTools(),
+      toolConfig: {
+        functionCallingConfig: {
+          mode: FunctionCallingMode.AUTO,
+        },
+      },
+    };
 
     try {
       console.log(`[${timestamp}] [Queen AI] Calling Gemini API with model: gemini-3.6-flash`);
-      // First try without tools to test API connectivity
-      const result = await this.model.generateContent(fullPrompt);
+      const result = await this.model.generateContent(request);
+      const functionCalls = result.response.functionCalls?.();
+
+      if (functionCalls && functionCalls.length > 0) {
+        const functionCall = functionCalls[0];
+        console.log(`[${timestamp}] [Queen AI] Gemini requested tool call:`, functionCall.name);
+
+        const toolResult = await this.executeToolCall(
+          functionCall.name,
+          functionCall.args,
+          context,
+          actingUserId,
+          originChannelId,
+        );
+
+        console.log(`[${timestamp}] [Queen AI] Tool result:`, {
+          tool: functionCall.name,
+          success: (toolResult as any)?.success ?? true,
+        });
+
+        const followupRequest = {
+          contents: [
+            {
+              role: 'system',
+              parts: [{ text: systemContext }],
+            },
+            {
+              role: 'user',
+              parts: [{ text: `${contextPrompt}\n\n${userPrompt}` }],
+            },
+            {
+              role: 'function',
+              parts: [
+                {
+                  functionResponse: {
+                    name: functionCall.name,
+                    response: toolResult,
+                  },
+                },
+              ],
+            },
+          ],
+          toolConfig: {
+            functionCallingConfig: {
+              mode: FunctionCallingMode.NONE,
+            },
+          },
+        };
+
+        const followupResult = await this.model.generateContent(followupRequest);
+        const finalText = followupResult.response.text();
+        console.log(`[${timestamp}] [Queen AI] Finalized tool response length:`, finalText.length);
+        return {
+          type: 'text',
+          content: finalText,
+        };
+      }
 
       const text = result.response.text();
       console.log(`[${timestamp}] [Queen AI] Gemini response received, length:`, text.length);
