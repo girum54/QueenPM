@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Activity</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#0A0A0A;text-decoration:none}a:hover{color:#404040}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: Geist, system-ui, sans-serif; color: #0A0A0A; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 24px 20px 0; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 13px; color: #6E6E6E">Task log · Sprint 3</span>
+    <h1 style="margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">Activity</h1>
+  </header>
+
+  <nav aria-label="Source" style="margin-top: 16px; padding: 0 20px; display: flex; gap: 20px; border-bottom: 1px solid #EAEAEA">
+    <a href="#" aria-current="page" style="padding: 12px 0 10px; font-size: 14px; font-weight: 600; border-bottom: 2px solid #0A0A0A">All</a>
+    <a href="#" style="padding: 12px 0; font-size: 14px; color: #6E6E6E">GitHub</a>
+    <a href="#" style="padding: 12px 0; font-size: 14px; color: #6E6E6E">Web</a>
+  </nav>
+
+  <main style="flex: 1; overflow: hidden; padding: 20px 20px 0; display: flex; flex-direction: column">
+    <h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 500; color: #6E6E6E">Today</h2>
+
+    <div style="display: grid; grid-template-columns: 44px 1fr auto; column-gap: 8px; padding: 14px 0; border-top: 1px solid #EAEAEA">
+      <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6E6E; padding-top: 3px">GH</span>
+      <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; line-height: 1.35">A3 moved to <b style="font-weight: 600">Stage</b></span><span style="font-size: 13px; color: #6E6E6E">PR #118 merged · Samrawit</span></span>
+      <span style="font-size: 12px; color: #6E6E6E; padding-top: 3px">11:20</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 44px 1fr auto; column-gap: 8px; padding: 14px 0; border-top: 1px solid #EAEAEA">
+      <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6E6E; padding-top: 3px">WEB</span>
+      <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; line-height: 1.35">T1 cases 1–4 went to <b style="font-weight: 600">Surafel</b></span><span style="font-size: 13px; color: #6E6E6E">Reassigned by Girum</span></span>
+      <span style="font-size: 12px; color: #6E6E6E; padding-top: 3px">10:58</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 44px 1fr auto; column-gap: 8px; padding: 14px 0; border-top: 1px solid #EAEAEA">
+      <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6E6E; padding-top: 3px">GH</span>
+      <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; line-height: 1.35">A2 moved to <b style="font-weight: 600">Review</b></span><span style="font-size: 13px; color: #6E6E6E">PR #121 opened · Surafel</span></span>
+      <span style="font-size: 12px; color: #6E6E6E; padding-top: 3px">10:42</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 44px 1fr auto; column-gap: 8px; padding: 14px 0; border-top: 1px solid #EAEAEA">
+      <span style="padding-top: 1px"><span style="font-size: 11px; font-weight: 600; color: #FFFFFF; background: #C4281C; padding: 2px 5px; border-radius: 4px">CI</span></span>
+      <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; line-height: 1.35"><b style="font-weight: 600; color: #A12117">Build failed</b> on PR #119, B5 stays in Review</span><span style="font-size: 13px; color: #6E6E6E">web build · Hana</span></span>
+      <span style="font-size: 12px; color: #6E6E6E; padding-top: 3px">09:15</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 44px 1fr auto; column-gap: 8px; padding: 14px 0; border-top: 1px solid #EAEAEA; border-bottom: 1px solid #EAEAEA">
+      <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6E6E6E; padding-top: 3px">WEB</span>
+      <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; line-height: 1.35">D2 marked <b style="font-weight: 600; color: #A12117">blocked</b></span><span style="font-size: 13px; color: #6E6E6E">Waiting on D1 shapes · Abenezer</span></span>
+      <span style="font-size: 12px; color: #6E6E6E; padding-top: 3px">09:02</span>
+    </div>
+  </main>
+
+  <nav aria-label="Main" style="height: 76px; box-sizing: border-box; padding: 0 12px 20px; border-top: 1px solid #EAEAEA; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; font-size: 14px; color: #6E6E6E">Board</a>
+    <a href="MyTasks.dc.html" style="display: flex; align-items: center; justify-content: center; font-size: 14px; color: #6E6E6E">Mine</a>
+    <a href="Sprint.dc.html" style="display: flex; align-items: center; justify-content: center; font-size: 14px; color: #6E6E6E">Sprint</a>
+    <a href="#" aria-current="page" style="display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #0A0A0A">Activity</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
