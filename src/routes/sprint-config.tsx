@@ -296,7 +296,7 @@ function SprintConfigPage() {
     // Filter tasks belonging to active sprint (simulated as active/staging/deployed)
     const totalTasks = tasks.length;
     const completedTasks = tasks.filter(t => t.column === "deployed").length;
-    const inProgressTasks = tasks.filter(t => t.column === "active" || t.column === "staging").length;
+    const inProgressTasks = tasks.filter(t => t.column === "active" || t.column === "review" || t.column === "staging").length;
     const taskProgressPct = totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
 
     // Calculate days remaining

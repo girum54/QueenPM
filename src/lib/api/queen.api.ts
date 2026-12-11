@@ -203,7 +203,7 @@ export const messagesApi = {
 
 export interface DashboardStats {
   total: number;
-  byCol: { new: number; active: number; staging: number; deployed: number };
+  byCol: { new: number; active: number; review: number; staging: number; deployed: number };
   avgCompletionDays: number;
   aiCount: number;
   slashCount: number;

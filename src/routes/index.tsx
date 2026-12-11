@@ -73,7 +73,7 @@ function DashboardPage() {
   // Fallback empty metrics while loading
   const metrics: DashboardStats = stats ?? {
     total: 0,
-    byCol: { new: 0, active: 0, staging: 0, deployed: 0 },
+    byCol: { new: 0, active: 0, review: 0, staging: 0, deployed: 0 },
     avgCompletionDays: 0,
     aiCount: 0, slashCount: 0, uiCount: 0,
     autoRatio: 0,
@@ -248,7 +248,7 @@ function DashboardPage() {
                 </Link>
               </div>
               <div className="space-y-3">
-                {(["new", "active", "staging", "deployed"] as ColumnId[]).map((col) => {
+                {(["new", "active", "review", "staging", "deployed"] as ColumnId[]).map((col) => {
                   const count = metrics.byCol[col];
                   const pct = metrics.total === 0 ? 0 : (count / metrics.total) * 100;
                   const meta = COLUMN_META[col];

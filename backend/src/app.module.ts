@@ -19,6 +19,8 @@ import { NotificationsModule } from './notifications/notifications.module';
 import { MusicModule } from './music/music.module';
 import { QueenDjModule } from './queendj/queendj.module';
 import { QueenaiModule } from './queenai/queenai.module';
+import { UpdatesModule } from './updates/updates.module';
+import { MobileModule } from './mobile/mobile.module';
 
 @Module({
   imports: [
@@ -40,6 +42,8 @@ import { QueenaiModule } from './queenai/queenai.module';
     MusicModule,
     QueenDjModule,
     QueenaiModule,
+    UpdatesModule,
+    MobileModule,
   ],
   controllers: [AppController],
   providers: [

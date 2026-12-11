@@ -1,10 +1,12 @@
-import { pgTable, text, timestamp, boolean, integer, pgEnum, uuid } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, boolean, integer, pgEnum, uuid, uniqueIndex } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
 export const priorityEnum = pgEnum("priority", ["low", "medium", "high", "urgent"]);
-export const columnEnum = pgEnum("column", ["new", "active", "staging", "deployed"]);
+// review = a PR naming the task is open (added in migration 0005).
+export const columnEnum = pgEnum("column", ["new", "active", "review", "staging", "deployed"]);
+export const taskEventSourceEnum = pgEnum("task_event_source", ["github", "web", "ci"]);
 export const createdByEnum = pgEnum("created_by", ["ui", "ai", "slash"]);
 export const notificationTypeEnum = pgEnum("notification_type", [
   "task_assigned",
@@ -195,6 +197,64 @@ export const tasks = pgTable("tasks", {
   completedAt: timestamp("completed_at"),
   deadline: timestamp("deadline"),
   estimateDays: integer("estimate_days"),
+
+  // ── GitHub tracking (filled by the daily update) ──
+  code: text("code"),                   // short ID branches and PRs mention, e.g. "A2"
+  points: integer("points"),            // story points
+  branch: text("branch"),
+  prNumber: integer("pr_number"),
+  prTitle: text("pr_title"),
+  prUrl: text("pr_url"),
+  prTarget: text("pr_target"),          // branch the PR merges into, e.g. "stage"
+  prSummary: text("pr_summary"),        // e.g. "4 of 4 checks passed. Waiting for review."
+  prAdded: integer("pr_added"),
+  prRemoved: integer("pr_removed"),
+  blockedReason: text("blocked_reason"), // null = not blocked; blocked is a flag, not a column
+}, (t) => [uniqueIndex("tasks_project_code_idx").on(t.projectId, t.code)]);
+
+/**
+ * Task events — the Activity log the mobile app shows.
+ *
+ * Written by the daily update (GitHub moves, CI results) and by the web app.
+ * `externalKey` makes re-applying the same update a no-op, e.g.
+ * "github:pr:121:opened" or "ci:run:987654".
+ */
+export const taskEvents = pgTable("task_events", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  projectId: uuid("project_id")
+    .notNull()
+    .references(() => projects.id, { onDelete: "cascade" }),
+  sprintId: uuid("sprint_id").references(() => sprints.id, { onDelete: "set null" }),
+  taskId: uuid("task_id").references(() => tasks.id, { onDelete: "set null" }),
+  source: taskEventSourceEnum("source").notNull(),
+  // Headline in three parts so the middle can be bold: "A3 moved to " + "Stage" + "".
+  before: text("before").default("").notNull(),
+  emphasis: text("emphasis").notNull(),
+  after: text("after").default("").notNull(),
+  detail: text("detail"),               // grey second line, e.g. "PR #118 merged · Samrawit"
+  isProblem: boolean("is_problem").default(false).notNull(),
+  happenedAt: timestamp("happened_at").notNull(),
+  externalKey: text("external_key").unique(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+/**
+ * Update runs — one row per applied daily update, so the next scan knows
+ * where to start ("since the last update") and there is a record of each.
+ */
+export const updateRuns = pgTable("update_runs", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  projectId: uuid("project_id")
+    .notNull()
+    .references(() => projects.id, { onDelete: "cascade" }),
+  repo: text("repo").notNull(),         // e.g. "girum54/QueenPM"
+  scannedFrom: timestamp("scanned_from"),
+  scannedUntil: timestamp("scanned_until").notNull(),
+  fileName: text("file_name"),          // e.g. "updates/2026-12-11.json"
+  summary: text("summary"),
+  taskChanges: integer("task_changes").default(0).notNull(),
+  eventsAdded: integer("events_added").default(0).notNull(),
+  appliedAt: timestamp("applied_at").defaultNow().notNull(),
 });
 
 export const messages = pgTable("messages", {
@@ -314,6 +374,21 @@ export const taskRelations = relations(tasks, ({ one, many }) => ({
     fields: [tasks.parentId],
     references: [tasks.id],
     relationName: "subtasks",
+  }),
+}));
+
+export const taskEventRelations = relations(taskEvents, ({ one }) => ({
+  project: one(projects, {
+    fields: [taskEvents.projectId],
+    references: [projects.id],
+  }),
+  sprint: one(sprints, {
+    fields: [taskEvents.sprintId],
+    references: [sprints.id],
+  }),
+  task: one(tasks, {
+    fields: [taskEvents.taskId],
+    references: [tasks.id],
   }),
 }));
 

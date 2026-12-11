@@ -172,7 +172,7 @@ export class QueenaiService {
             },
             status: {
               type: 'string',
-              enum: ['new', 'active', 'staging', 'deployed'],
+              enum: ['new', 'active', 'review', 'staging', 'deployed'],
               description: 'New task status/column',
             },
           },

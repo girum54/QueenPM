@@ -12,9 +12,12 @@ import 'sprint_screen.dart';
 /// IndexedStack keeps every screen alive, so switching tabs doesn't lose
 /// where you were (the board's open column, for example).
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, required this.sprint});
+  const HomeShell({super.key, required this.sprint, this.onRefresh});
 
   final Sprint sprint;
+
+  /// Pull down on any screen to reload from the backend (null in sample mode).
+  final Future<void> Function()? onRefresh;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -24,19 +27,25 @@ class _HomeShellState extends State<HomeShell> {
   int _tab = 0;
   static const _labels = ['Board', 'Mine', 'Sprint', 'Activity'];
 
+  Widget _refreshable(Widget child) => widget.onRefresh == null
+      ? child
+      : RefreshIndicator(color: AppColors.ink, onRefresh: widget.onRefresh!, child: child);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: IndexedStack(
-          index: _tab,
-          children: [
-            BoardScreen(sprint: widget.sprint),
-            MineScreen(sprint: widget.sprint),
-            SprintScreen(sprint: widget.sprint),
-            ActivityScreen(sprint: widget.sprint),
-          ],
+        child: _refreshable(
+          IndexedStack(
+            index: _tab,
+            children: [
+              BoardScreen(sprint: widget.sprint),
+              MineScreen(sprint: widget.sprint),
+              SprintScreen(sprint: widget.sprint),
+              ActivityScreen(sprint: widget.sprint),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: Container(

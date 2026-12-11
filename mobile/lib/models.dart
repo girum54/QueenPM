@@ -45,6 +45,7 @@ class PullRequest {
     required this.title,
     required this.target,
     required this.summary,
+    this.url,
     this.added = 0,
     this.removed = 0,
   });
@@ -53,6 +54,7 @@ class PullRequest {
   final String title;
   final String target; // the branch it merges into, e.g. "stage"
   final String summary; // e.g. "4 of 4 checks passed. Waiting for Abenezer's review."
+  final String? url; // link to the PR on GitHub
   final int added;
   final int removed;
 }
@@ -133,7 +135,8 @@ class Sprint {
     required this.days,
     required this.tasks,
     required this.activity,
-    required this.burndownShape,
+    this.burndownShape = const [],
+    this.burndownPoints,
     required this.startLabel,
     required this.midLabel,
     required this.endLabel,
@@ -150,6 +153,10 @@ class Sprint {
   /// Fraction of the way from "everything left" to "what's left now",
   /// one value per day so far. Real history will come from the backend.
   final List<double> burndownShape;
+
+  /// Real points left at the end of each day so far, from the backend.
+  /// When set, used instead of burndownShape.
+  final List<double>? burndownPoints;
   final String startLabel, midLabel, endLabel;
 
   int get totalPoints => tasks.fold(0, (sum, t) => sum + t.points);
@@ -157,9 +164,9 @@ class Sprint {
   int get pointsLeft => totalPoints - finishedPoints;
 
   /// Points left at the end of each day, ending at today's real number.
-  List<double> get burndown => [
-        for (final f in burndownShape) totalPoints - f * (totalPoints - pointsLeft),
-      ];
+  List<double> get burndown =>
+      burndownPoints ??
+      [for (final f in burndownShape) totalPoints - f * (totalPoints - pointsLeft)];
 
   List<Person> get people {
     final seen = <String, Person>{};

@@ -10,7 +10,7 @@ import { sprintsApi } from "@/lib/api/queen.api";
 import { formatDisplayDate, getSprintEndDate } from "@/lib/sprint-dates";
 import { canAssignToUser, isProjectManager } from "@/lib/project-permissions";
 
-const COLUMNS: ColumnId[] = ["new", "active", "staging", "deployed"];
+const COLUMNS: ColumnId[] = ["new", "active", "review", "staging", "deployed"];
 
 export function AcceptAssignModal({
   task,

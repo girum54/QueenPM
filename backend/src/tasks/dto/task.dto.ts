@@ -17,9 +17,9 @@ export class CreateTaskDto {
   @IsOptional()
   priority?: 'low' | 'medium' | 'high' | 'urgent';
 
-  @IsEnum(['new', 'active', 'staging', 'deployed'])
+  @IsEnum(['new', 'active', 'review', 'staging', 'deployed'])
   @IsOptional()
-  column?: 'new' | 'active' | 'staging' | 'deployed';
+  column?: 'new' | 'active' | 'review' | 'staging' | 'deployed';
 
   @IsEnum(['ui', 'ai', 'slash'])
   @IsOptional()
@@ -75,9 +75,9 @@ export class UpdateTaskDto {
   @IsOptional()
   priority?: 'low' | 'medium' | 'high' | 'urgent';
 
-  @IsEnum(['new', 'active', 'staging', 'deployed'])
+  @IsEnum(['new', 'active', 'review', 'staging', 'deployed'])
   @IsOptional()
-  column?: 'new' | 'active' | 'staging' | 'deployed';
+  column?: 'new' | 'active' | 'review' | 'staging' | 'deployed';
 
   @IsEnum(['ui', 'ai', 'slash'])
   @IsOptional()

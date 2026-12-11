@@ -22,7 +22,7 @@ export const Route = createFileRoute("/board")({
   component: BoardPage,
 });
 
-const COLUMNS: ColumnId[] = ["new", "active", "staging", "deployed"];
+const COLUMNS: ColumnId[] = ["new", "active", "review", "staging", "deployed"];
 
 function BoardPage() {
   const { tasks, updateTask, addTask, users, requestJump, activeProjectId, projectTabs, activeSprintId } = useStore();
@@ -80,7 +80,7 @@ function BoardPage() {
     });
   }, [tasks, activeProjectId, activeSprintId, query, filterPriority, filterAssignee]);
   const byCol = useMemo(() => {
-    const map: Record<ColumnId, Task[]> = { new: [], active: [], staging: [], deployed: [] };
+    const map: Record<ColumnId, Task[]> = { new: [], active: [], review: [], staging: [], deployed: [] };
     filtered.forEach((t) => map[t.column].push(t));
     return map;
   }, [filtered]);
@@ -187,7 +187,7 @@ function BoardPage() {
 
         {/* Columns */}
         <div className="flex-1 min-h-0 overflow-x-auto">
-          <div className="h-full grid grid-cols-4 gap-4 p-5 min-w-[1100px]">
+          <div className="h-full grid grid-cols-5 gap-4 p-5 min-w-[1350px]">
             {COLUMNS.map((col) => {
               const meta = COLUMN_META[col];
               const items = byCol[col];

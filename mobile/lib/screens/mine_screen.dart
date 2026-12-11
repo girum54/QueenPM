@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models.dart';
-import '../sample_data.dart';
+import '../config.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/task_row.dart';
@@ -16,7 +16,7 @@ class MineScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mine = sprint.tasks.where((t) => t.owner.name == me.name).toList();
+    final mine = sprint.tasks.where((t) => t.owner.name == meName).toList();
     final open = mine.where((t) => !t.status.isFinished).toList();
     final finished = mine.where((t) => t.status.isFinished).toList();
     final committed = mine.fold(0, (sum, t) => sum + t.points);
@@ -28,7 +28,7 @@ class MineScreen extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.zero,
       children: [
-        ScreenHeader(eyebrow: '${me.name} · $committed points this sprint', title: 'Mine'),
+        ScreenHeader(eyebrow: '$meName · $committed points this sprint', title: 'Mine'),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
           child: Column(

@@ -151,7 +151,7 @@ function TasksPage() {
       return sprintGroups.filter((g) => g.items.length > 0);
     }
     if (groupBy === "status") {
-      return (["new", "active", "staging", "deployed"] as ColumnId[]).map((col) => {
+      return (["new", "active", "review", "staging", "deployed"] as ColumnId[]).map((col) => {
         const meta = COLUMN_META[col];
         return {
           id: col,
@@ -284,7 +284,7 @@ function TasksPage() {
               className="h-8 px-3 rounded-lg bg-slate-900/60 border border-slate-800 text-xs text-slate-300 outline-none cursor-pointer flex-1 sm:flex-initial"
             >
               <option value="all">All Statuses</option>
-              {(["new", "active", "staging", "deployed"] as ColumnId[]).map((c) => (
+              {(["new", "active", "review", "staging", "deployed"] as ColumnId[]).map((c) => (
                 <option key={c} value={c}>{COLUMN_META[c].label}</option>
               ))}
             </select>

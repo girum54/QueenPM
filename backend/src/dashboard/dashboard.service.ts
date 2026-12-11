@@ -27,7 +27,7 @@ export class DashboardService {
     const total = tasks.length;
 
     // ── Column distribution ───────────────────────────────────────────────────
-    const byCol = { new: 0, active: 0, staging: 0, deployed: 0 };
+    const byCol = { new: 0, active: 0, review: 0, staging: 0, deployed: 0 };
     tasks.forEach((t) => {
       if (t.column in byCol) byCol[t.column as keyof typeof byCol]++;
     });
@@ -161,7 +161,7 @@ export class DashboardService {
 
     const total = tasks.length;
 
-    const byCol = { new: 0, active: 0, staging: 0, deployed: 0 };
+    const byCol = { new: 0, active: 0, review: 0, staging: 0, deployed: 0 };
     tasks.forEach((t) => {
       if (t.column in byCol) byCol[t.column as keyof typeof byCol]++;
     });

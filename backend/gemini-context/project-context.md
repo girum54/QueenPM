@@ -12,7 +12,7 @@ Queen PM is a conversational project management tool with AI-monitored channels.
 
 ## Key Features
 1. **Chat Channels**: Team communication with @gemini AI integration
-2. **Task Boards**: Kanban-style boards with columns (new, active, staging, deployed)
+2. **Task Boards**: Kanban-style boards with columns (new, active, review, staging, deployed)
 3. **Sprints**: Time-boxed iterations with deliverables
 4. **QueenDJ**: Music playlist management for live calls
 5. **Live Calls**: Video conferencing integration with LiveKit
@@ -42,7 +42,7 @@ Sprint 2 - Live call and music playlist updates
 - low, medium, high, urgent
 
 ## Task Columns
-- new, active, staging, deployed
+- new, active, review (a PR is open), staging, deployed
 
 ## Task Created By
 - ui (manual UI), ai (AI autonomous), slash (slash command)

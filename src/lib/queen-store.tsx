@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 
 export type Priority = "low" | "medium" | "high" | "urgent";
-export type ColumnId = "new" | "active" | "staging" | "deployed";
+export type ColumnId = "new" | "active" | "review" | "staging" | "deployed";
 export type CreatedBy = "ui" | "ai" | "slash";
 
 export interface User {
@@ -685,6 +685,7 @@ export const PRIORITY_STYLES: Record<Priority, string> = {
 export const COLUMN_META: Record<ColumnId, { label: string; accent: string; dot: string }> = {
   new: { label: "New", accent: "text-slate-300", dot: "bg-slate-400" },
   active: { label: "Active", accent: "text-sky-300", dot: "bg-sky-400" },
+  review: { label: "Review", accent: "text-violet-300", dot: "bg-violet-400" },
   staging: { label: "Staging", accent: "text-amber-300", dot: "bg-amber-400" },
   deployed: { label: "Deployed", accent: "text-emerald-300", dot: "bg-emerald-400" },
 };

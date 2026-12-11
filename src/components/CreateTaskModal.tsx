@@ -107,7 +107,7 @@ export function CreateTaskModal({
               <label className="text-xs font-semibold text-slate-300">Status</label>
               <select value={column} onChange={(e) => setColumn(e.target.value as ColumnId)}
                 className="w-full h-9 rounded-md bg-slate-800/60 border border-slate-700 px-3 text-sm text-slate-100 outline-none focus:border-fuchsia-500">
-                {(["new","active","staging","deployed"] as ColumnId[]).map((c) => (
+                {(["new","active","review","staging","deployed"] as ColumnId[]).map((c) => (
                   <option key={c} value={c}>{COLUMN_META[c].label}</option>
                 ))}
               </select>
