@@ -9,79 +9,24 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TasksRouteImport } from './routes/tasks'
-import { Route as StakeholderRoadmapRouteImport } from './routes/stakeholder-roadmap'
-import { Route as StakeholderReportsRouteImport } from './routes/stakeholder-reports'
-import { Route as StakeholderRouteImport } from './routes/stakeholder'
-import { Route as SprintConfigRouteImport } from './routes/sprint-config'
-import { Route as SprintRouteImport } from './routes/sprint'
-import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as MusicRouteImport } from './routes/music'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as ConferencingRouteImport } from './routes/conferencing'
-import { Route as ChannelsConfigRouteImport } from './routes/channels-config'
-import { Route as ChannelsRouteImport } from './routes/channels'
-import { Route as BoardRouteImport } from './routes/board'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BoardRouteImport } from './routes/board'
+import { Route as ChannelsRouteImport } from './routes/channels'
+import { Route as ChannelsConfigRouteImport } from './routes/channels-config'
+import { Route as ConferencingRouteImport } from './routes/conferencing'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MusicRouteImport } from './routes/music'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as SprintRouteImport } from './routes/sprint'
+import { Route as SprintConfigRouteImport } from './routes/sprint-config'
+import { Route as StakeholderRouteImport } from './routes/stakeholder'
+import { Route as StakeholderReportsRouteImport } from './routes/stakeholder-reports'
+import { Route as StakeholderRoadmapRouteImport } from './routes/stakeholder-roadmap'
+import { Route as TasksRouteImport } from './routes/tasks'
 
-const TasksRoute = TasksRouteImport.update({
-  id: '/tasks',
-  path: '/tasks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StakeholderRoadmapRoute = StakeholderRoadmapRouteImport.update({
-  id: '/stakeholder-roadmap',
-  path: '/stakeholder-roadmap',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StakeholderReportsRoute = StakeholderReportsRouteImport.update({
-  id: '/stakeholder-reports',
-  path: '/stakeholder-reports',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StakeholderRoute = StakeholderRouteImport.update({
-  id: '/stakeholder',
-  path: '/stakeholder',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SprintConfigRoute = SprintConfigRouteImport.update({
-  id: '/sprint-config',
-  path: '/sprint-config',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SprintRoute = SprintRouteImport.update({
-  id: '/sprint',
-  path: '/sprint',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsRoute = ProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MusicRoute = MusicRouteImport.update({
-  id: '/music',
-  path: '/music',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConferencingRoute = ConferencingRouteImport.update({
-  id: '/conferencing',
-  path: '/conferencing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChannelsConfigRoute = ChannelsConfigRouteImport.update({
-  id: '/channels-config',
-  path: '/channels-config',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChannelsRoute = ChannelsRouteImport.update({
-  id: '/channels',
-  path: '/channels',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BoardRoute = BoardRouteImport.update({
@@ -89,9 +34,64 @@ const BoardRoute = BoardRouteImport.update({
   path: '/board',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ChannelsRoute = ChannelsRouteImport.update({
+  id: '/channels',
+  path: '/channels',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChannelsConfigRoute = ChannelsConfigRouteImport.update({
+  id: '/channels-config',
+  path: '/channels-config',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConferencingRoute = ConferencingRouteImport.update({
+  id: '/conferencing',
+  path: '/conferencing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MusicRoute = MusicRouteImport.update({
+  id: '/music',
+  path: '/music',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SprintRoute = SprintRouteImport.update({
+  id: '/sprint',
+  path: '/sprint',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SprintConfigRoute = SprintConfigRouteImport.update({
+  id: '/sprint-config',
+  path: '/sprint-config',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StakeholderRoute = StakeholderRouteImport.update({
+  id: '/stakeholder',
+  path: '/stakeholder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StakeholderReportsRoute = StakeholderReportsRouteImport.update({
+  id: '/stakeholder-reports',
+  path: '/stakeholder-reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StakeholderRoadmapRoute = StakeholderRoadmapRouteImport.update({
+  id: '/stakeholder-roadmap',
+  path: '/stakeholder-roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -214,88 +214,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/tasks': {
-      id: '/tasks'
-      path: '/tasks'
-      fullPath: '/tasks'
-      preLoaderRoute: typeof TasksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/stakeholder-roadmap': {
-      id: '/stakeholder-roadmap'
-      path: '/stakeholder-roadmap'
-      fullPath: '/stakeholder-roadmap'
-      preLoaderRoute: typeof StakeholderRoadmapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/stakeholder-reports': {
-      id: '/stakeholder-reports'
-      path: '/stakeholder-reports'
-      fullPath: '/stakeholder-reports'
-      preLoaderRoute: typeof StakeholderReportsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/stakeholder': {
-      id: '/stakeholder'
-      path: '/stakeholder'
-      fullPath: '/stakeholder'
-      preLoaderRoute: typeof StakeholderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sprint-config': {
-      id: '/sprint-config'
-      path: '/sprint-config'
-      fullPath: '/sprint-config'
-      preLoaderRoute: typeof SprintConfigRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sprint': {
-      id: '/sprint'
-      path: '/sprint'
-      fullPath: '/sprint'
-      preLoaderRoute: typeof SprintRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects': {
-      id: '/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/music': {
-      id: '/music'
-      path: '/music'
-      fullPath: '/music'
-      preLoaderRoute: typeof MusicRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/conferencing': {
-      id: '/conferencing'
-      path: '/conferencing'
-      fullPath: '/conferencing'
-      preLoaderRoute: typeof ConferencingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/channels-config': {
-      id: '/channels-config'
-      path: '/channels-config'
-      fullPath: '/channels-config'
-      preLoaderRoute: typeof ChannelsConfigRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/channels': {
-      id: '/channels'
-      path: '/channels'
-      fullPath: '/channels'
-      preLoaderRoute: typeof ChannelsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/board': {
@@ -305,11 +228,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BoardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/channels': {
+      id: '/channels'
+      path: '/channels'
+      fullPath: '/channels'
+      preLoaderRoute: typeof ChannelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/channels-config': {
+      id: '/channels-config'
+      path: '/channels-config'
+      fullPath: '/channels-config'
+      preLoaderRoute: typeof ChannelsConfigRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conferencing': {
+      id: '/conferencing'
+      path: '/conferencing'
+      fullPath: '/conferencing'
+      preLoaderRoute: typeof ConferencingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/music': {
+      id: '/music'
+      path: '/music'
+      fullPath: '/music'
+      preLoaderRoute: typeof MusicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sprint': {
+      id: '/sprint'
+      path: '/sprint'
+      fullPath: '/sprint'
+      preLoaderRoute: typeof SprintRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sprint-config': {
+      id: '/sprint-config'
+      path: '/sprint-config'
+      fullPath: '/sprint-config'
+      preLoaderRoute: typeof SprintConfigRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stakeholder': {
+      id: '/stakeholder'
+      path: '/stakeholder'
+      fullPath: '/stakeholder'
+      preLoaderRoute: typeof StakeholderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stakeholder-reports': {
+      id: '/stakeholder-reports'
+      path: '/stakeholder-reports'
+      fullPath: '/stakeholder-reports'
+      preLoaderRoute: typeof StakeholderReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stakeholder-roadmap': {
+      id: '/stakeholder-roadmap'
+      path: '/stakeholder-roadmap'
+      fullPath: '/stakeholder-roadmap'
+      preLoaderRoute: typeof StakeholderRoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

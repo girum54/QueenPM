@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { QueenaiService } from './queenai.service';
+import { AiConfirmationController } from '../ai-confirmation/ai-confirmation.controller';
 import { TasksModule } from '../tasks/tasks.module';
 import { SprintsModule } from '../sprints/sprints.module';
 import { ProjectsModule } from '../projects/projects.module';
@@ -16,6 +17,7 @@ import { DatabaseModule } from '../database/database.module';
     ChannelsModule,
     DatabaseModule,
   ],
+  controllers: [AiConfirmationController],
   providers: [QueenaiService],
   exports: [QueenaiService],
 })

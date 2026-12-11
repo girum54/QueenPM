@@ -19,6 +19,10 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r globals -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json"
+    ,
+    "migrate:apply": "ts-node -r dotenv/config scripts/apply-migrations.ts"
+    ,
+    "migrate:drizzle": "node -e \"console.log('Use \"npm run migrate:apply\" to apply SQL migrations.');\""
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
