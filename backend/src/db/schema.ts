@@ -294,6 +294,27 @@ export const projectMembers = pgTable("project_members", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const aiToolCalls = pgTable("ai_tool_calls", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tool: text("tool").notNull(),
+  actingUserId: text("acting_user_id"),
+  args: text("args"),
+  result: text("result"),
+  originChannelId: uuid("origin_channel_id").references(() => channels.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const aiActionConfirmations = pgTable("ai_action_confirmations", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  token: text("token").notNull().unique(),
+  tool: text("tool").notNull(),
+  actingUserId: text("acting_user_id"),
+  args: text("args"),
+  used: boolean("used").default(false).notNull(),
+  expiresAt: timestamp("expires_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 // ─── Relations ────────────────────────────────────────────────────────────────
 
 export const userRelations = relations(user, ({ many }) => ({

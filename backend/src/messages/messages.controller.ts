@@ -44,6 +44,7 @@ export class MessagesController {
           dto.text,
           context,
           user.id,
+          dto.channelId,
         );
 
         // AI returned a text response - use AI user as author

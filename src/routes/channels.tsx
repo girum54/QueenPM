@@ -284,6 +284,9 @@ function ChannelsPage() {
     const v = input.trim();
     if (!v || spawningTask) return;
 
+    setInput("");
+    setShowAuto(false);
+
     const createCmd = parseCreateTaskCommand(v);
     const queenDjCmd = parseQueenDjCommand(v);
     const queenCmd = parseQueenCommand(v);
@@ -327,8 +330,6 @@ function ChannelsPage() {
       });
       scrollToBottom();
     }
-    setInput("");
-    setShowAuto(false);
   };
 
   const jumpToPinned = (msgId: string) => {

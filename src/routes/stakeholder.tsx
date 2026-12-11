@@ -34,25 +34,39 @@ function StakeholderDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [projects, setProjects] = useState<ApiProject[]>([]);
   const [sprintsMap, setSprintsMap] = useState<Record<string, ApiSprint[]>>({});
+  const [error, setError] = useState<string | null>(null);
   const [globalVelocity, setGlobalVelocity] = useState(0);
 
-  useEffect(() => {
-    async function loadData() {
-      try {
-        setLoading(true);
-        const projs = await projectsApi.getAll();
-        setProjects(projs);
-        const smap: Record<string, ApiSprint[]> = {};
-        for (const p of projs) smap[p.id] = await sprintsApi.getByProject(p.id);
-        setSprintsMap(smap);
-        const stats = await dashboardApi.getStats();
-        setGlobalVelocity(stats.movingAvg || 0);
-      } catch (err) {
-        console.error("Failed to load stakeholder data:", err);
-      } finally {
-        setLoading(false);
-      }
+  async function loadData() {
+    try {
+      setLoading(true);
+      setError(null);
+      const projs = await projectsApi.getAll();
+      setProjects(projs);
+      const smap: Record<string, ApiSprint[]> = {};
+      // fetch sprints for all projects in parallel for faster load
+      await Promise.all(
+        projs.map(async (p) => {
+          try {
+            smap[p.id] = await sprintsApi.getByProject(p.id);
+          } catch (e) {
+            console.error("Failed to load sprints for project", p.id, e);
+            smap[p.id] = [];
+          }
+        }),
+      );
+      setSprintsMap(smap);
+      const stats = await dashboardApi.getStats();
+      setGlobalVelocity(stats.movingAvg || 0);
+    } catch (err) {
+      console.error("Failed to load stakeholder data:", err);
+      setError(String((err as Error)?.message ?? "Unknown error"));
+    } finally {
+      setLoading(false);
     }
+  }
+
+  useEffect(() => {
     loadData();
   }, []);
 
@@ -62,6 +76,28 @@ function StakeholderDashboardPage() {
         <div className="h-full flex flex-col items-center justify-center gap-4">
           <img src="/logo.png" alt="Queen PM Logo" className="size-16 object-contain animate-pulse" />
           <Loader2 className="size-6 text-amber-400 animate-spin" />
+        </div>
+      </StakeholderShell>
+    );
+  }
+
+  if (error) {
+    return (
+      <StakeholderShell>
+        <div className="h-full flex items-center justify-center">
+          <div className="max-w-md p-6 rounded-md bg-slate-900/40 border border-slate-800 text-center">
+            <AlertCircle className="mx-auto size-8 text-rose-400 mb-4" />
+            <h3 className="text-lg font-semibold mb-2">Failed to load stakeholder data</h3>
+            <p className="text-sm text-slate-400 mb-4">{error}</p>
+            <div className="flex justify-center gap-2">
+              <button
+                onClick={() => { setLoading(true); setError(null); loadData(); }}
+                className="px-4 py-2 rounded bg-amber-500 text-black font-medium"
+              >
+                Retry
+              </button>
+            </div>
+          </div>
         </div>
       </StakeholderShell>
     );

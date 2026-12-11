@@ -261,6 +261,11 @@ export const usersApi = {
   getAll: () => request<ApiUser[]>("/users"),
 };
 
+// ─── AI / Confirmation ───────────────────────────────────────────────────────
+export const aiApi = {
+  confirmAction: (token: string) => request<{ success: boolean; tool: string; args: string }>(`/ai/confirm`, { method: 'POST', body: JSON.stringify({ token }) }),
+};
+
 // ─── Notifications ────────────────────────────────────────────────────────────
 
 export interface ApiNotification {
