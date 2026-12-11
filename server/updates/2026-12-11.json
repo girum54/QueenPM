@@ -1,0 +1,67 @@
+{
+  "repo": "girum54/QueenPM",
+  "scannedFrom": "2026-11-27T00:00:00.000Z",
+  "scannedUntil": "2026-12-11T13:30:00.000Z",
+  "summary": "First update: seeds the team and the three pieces of work on feat this week.",
+  "people": [
+    { "name": "Girum", "github": "girum54" }
+  ],
+  "tasks": [
+    {
+      "code": "Q1",
+      "title": "View-only phone app (Flutter) and monochrome design",
+      "epic": "Mobile",
+      "status": "in_progress",
+      "owner": "girum54",
+      "branch": "feat"
+    },
+    {
+      "code": "Q2",
+      "title": "Daily GitHub updates service",
+      "epic": "Board sync",
+      "status": "in_progress",
+      "owner": "girum54",
+      "branch": "feat"
+    },
+    {
+      "code": "Q3",
+      "title": "AI tool-call log and action confirmations",
+      "epic": "Queen AI",
+      "status": "in_progress",
+      "owner": "girum54",
+      "branch": "server-ai-wip",
+      "blockedReason": "Saved from the server unreviewed; needs a review before it ships"
+    }
+  ],
+  "events": [
+    {
+      "key": "github:commit:5b0c6c5",
+      "source": "github",
+      "task": "Q1",
+      "before": "Q1 moved to ",
+      "emphasis": "In progress",
+      "detail": "5b0c6c5 on feat · Girum",
+      "at": "2026-12-11T12:56:51Z"
+    },
+    {
+      "key": "github:commit:990699b",
+      "source": "github",
+      "task": "Q2",
+      "before": "Q2 moved to ",
+      "emphasis": "In progress",
+      "detail": "990699b on feat · Girum",
+      "at": "2026-12-11T13:17:19Z"
+    },
+    {
+      "key": "github:commit:49443e1",
+      "source": "github",
+      "task": "Q3",
+      "before": "Q3 ",
+      "emphasis": "saved from the server",
+      "after": ", not reviewed",
+      "detail": "49443e1 on server-ai-wip · Girum",
+      "isProblem": true,
+      "at": "2026-12-11T13:17:04Z"
+    }
+  ]
+}

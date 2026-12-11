@@ -1,0 +1,65 @@
+{
+  "repo": "girum54/QueenPM",
+  "scannedFrom": "2026-11-27T00:00:00.000Z",
+  "scannedUntil": "2026-12-11T13:25:20.816Z",
+  "lastRun": null,
+  "board": {
+    "sprint": null,
+    "people": [],
+    "tasks": []
+  },
+  "github": {
+    "branches": [
+      "feat",
+      "feat-samri",
+      "main",
+      "server-ai-wip",
+      "stage"
+    ],
+    "pullRequests": [],
+    "commits": [
+      {
+        "sha": "e43aaa6",
+        "branches": [
+          "feat"
+        ],
+        "author": "@girum54",
+        "at": "2026-12-11T13:18:34Z",
+        "message": "Merge server-ai-wip (uncommitted AI work saved from uib-server) into feat",
+        "tasks": []
+      },
+      {
+        "sha": "990699b",
+        "branches": [
+          "feat"
+        ],
+        "author": "@girum54",
+        "at": "2026-12-11T13:17:19Z",
+        "message": "feat(updates): daily GitHub updates, Review column and phone feed",
+        "tasks": []
+      },
+      {
+        "sha": "49443e1",
+        "branches": [
+          "feat",
+          "server-ai-wip"
+        ],
+        "author": "@girum54",
+        "at": "2026-12-11T13:17:04Z",
+        "message": "wip(ai): AI tool-call log and action confirmations (uncommitted work saved from uib-server)",
+        "tasks": []
+      },
+      {
+        "sha": "5b0c6c5",
+        "branches": [
+          "feat"
+        ],
+        "author": "@girum54",
+        "at": "2026-12-11T12:56:51Z",
+        "message": "feat(mobile): view-only Flutter app and monochrome design",
+        "tasks": []
+      }
+    ],
+    "ci": []
+  }
+}

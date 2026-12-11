@@ -1,0 +1,27 @@
+{
+  "name": "queenpm-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QueenPM board service: daily GitHub updates into its own database.",
+  "type": "commonjs",
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/cli/migrate.ts",
+    "updates:scan": "tsx src/cli/scan.ts",
+    "updates:apply": "tsx src/cli/apply.ts",
+    "start": "tsx src/http.ts",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test src/**/*.test.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "^0.45.2",
+    "postgres": "^3.4.5",
+    "tsx": "^4.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "drizzle-kit": "^0.31.10",
+    "typescript": "^5.7.3"
+  }
+}

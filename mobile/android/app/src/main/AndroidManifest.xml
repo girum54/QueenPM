@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Reads the board from the QueenPM server. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="queenpm_mobile"
+        android:label="QueenPM"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
